@@ -98,3 +98,36 @@ const CONFIG = {
     "rc-coupable": { asin: "2226511717", lien: "", image: "" },
   }
 };
+
+// =====================================================================
+// SUIVI PAR PAGE : un identifiant Partenaires Amazon par page, pour voir
+// dans le rapport Amazon quelles pages rapportent des clics et des commandes.
+// Une page absente de cette liste (l'accueil, par exemple) garde tagAmazon.
+// =====================================================================
+CONFIG.tagsParPage = {
+  "/livres-kpop-demon-hunters/": "lk-demon-hunters-21",
+  "/cadeaux-fan-kpop/": "lk-cadeaux-21",
+  "/livres-kpop-enfants/": "lk-enfants-21",
+  "/romans-kpop-ados/": "lk-ados-21",
+  "/enfant-qui-lit-peu/": "lk-lit-peu-21",
+  "/parler-de-la-kpop/": "lk-parler-21",
+  "/vocabulaire-kpop/": "lk-vocabulaire-21",
+  "/star-de-kpop-malgre-moi/": "lk-star-21",
+  "/sori-l-apprentie-idol/": "lk-sori-21",
+  "/livres-coloriage-kpop/": "lk-coloriage-21",
+  "/romans-coreens/": "lk-coreens-21",
+  "/trouver-le-livre-kpop-ideal/": "lk-selecteur-21",
+  "/livre-kpop-enfant-6-7-ans/": "lk-6-7-ans-21",
+  "/offrir-livre-kpop-enfant-10-ans/": "lk-10-ans-21",
+  "/romans-kpop-ecole-apprenties-idols/": "lk-ecoles-21",
+  "/kpop-demon-hunters-roman-ou-roman-graphique/": "lk-dh-roman-bd-21",
+  "/k-pop-school-ou-magic-k-pop-girls/": "lk-school-magic-21"
+};
+(function () {
+  try {
+    var p = location.pathname.replace(/index\.html$/, "");
+    if (p.slice(-1) !== "/") p += "/";
+    var t = CONFIG.tagsParPage[p];
+    if (t) CONFIG.tagAmazon = t;
+  } catch (e) {}
+})();
